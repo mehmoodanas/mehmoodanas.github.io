@@ -1,0 +1,49 @@
+---
+import { site } from '../data/portfolio';
+import { url } from '../utils/url';
+
+// A short animated profile: one scene is visible at a time (pure CSS).
+const scenes = [
+  ['Hello', 'I am Anas Mehmood, based in Riga, Latvia.'],
+  ['Studies', 'BSc Computer Systems (RTU), now MSc Information Technology at Riga Nordic University.'],
+  ['Thesis', 'AI for customer service: DistilBERT and Sentence-BERT.'],
+  ['Projects', 'AI agent agencies, test automation and data analysis.'],
+  ['Learning', 'Courses in AI, generative AI, RAG and agents.'],
+  ['Next', 'I want to build LLM, RAG and agentic AI systems.'],
+];
+---
+
+<section class="intro-anim" aria-label="Animated introduction">
+  <div class="container">
+    <div class="card stage">
+      <img src={url('/files/profile.jpg')} alt={site.name} width="96" height="96" />
+      <div class="scenes">
+        {scenes.map(([label, text], i) => (
+          <p class="scene" style={`animation-delay:${i * 4}s`}>
+            <strong>{label}</strong>
+            <span>{text}</span>
+          </p>
+        ))}
+      </div>
+    </div>
+    <p class="quick">
+      <a href={url(site.cv.href)} download={site.cv.downloadName}>Download CV</a>
+      <a href={site.linkedin} target="_blank" rel="noopener">LinkedIn</a>
+      <a href={site.github} target="_blank" rel="noopener">GitHub</a>
+    </p>
+  </div>
+</section>
+
+<style>
+  .intro-anim { padding-bottom: var(--section-y); }
+  .stage { display: flex; flex-wrap: wrap; gap: 1.5rem; align-items: center; padding: 1.5rem; }
+  img { border-radius: 50%; }
+  .scenes { display: grid; flex: 1 1 18rem; min-height: 5.5rem; }
+  .scene { grid-area: 1 / 1; display: grid; gap: 0.2rem; align-content: center; opacity: 0; animation: show 24s infinite; }
+  strong { color: var(--accent-ink); font-size: 1.3rem; }
+  @keyframes show { 0% { opacity: 0; transform: translateY(10px); } 3%, 15% { opacity: 1; transform: none; } 17%, 100% { opacity: 0; } }
+  .quick { display: flex; flex-wrap: wrap; gap: 1.25rem; margin-top: 0.9rem; }
+  @media (prefers-reduced-motion: reduce) {
+    .scene { grid-area: auto; opacity: 1; animation: none; }
+  }
+</style>

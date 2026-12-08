@@ -1,0 +1,63 @@
+---
+import SectionHeading from './SectionHeading.astro';
+import { courseCertificates } from '../data/coursework';
+import { url } from '../utils/url';
+
+const two = (n: number) => String(n).padStart(2, '0');
+---
+
+<section id="certifications" class="section" aria-labelledby="certifications-title">
+  <div class="container">
+    <SectionHeading
+      id="certifications-title"
+      eyebrow="Certifications"
+      title="Courses and certificates"
+      lead="Certificate and presentation for each course. Screen recordings are being added."
+    />
+    <ul class="cards">
+      {
+        courseCertificates.map((item) => (
+          <li class="card item" data-tilt3d>
+            {item.hasCertificate ? (
+              <img
+                src={url(`/files/previews/certificate-${two(item.number)}.png`)}
+                alt={`Certificate: ${item.title}`}
+                width="640"
+                height="450"
+                loading="lazy"
+              />
+            ) : (
+              <div class="pending">Certificate pending</div>
+            )}
+            <p class="issuer">{item.issuer}</p>
+            <h3>{item.title}</h3>
+            <p class="links">
+              {item.hasCertificate && (
+                <a href={url(`/files/certificates/certificate-${two(item.number)}.pdf`)} target="_blank" rel="noopener">
+                  Certificate
+                </a>
+              )}
+              <a href={url(`/files/slides/presentation-${two(item.number)}.pptx`)} download>Presentation</a>
+              {item.recording ? (
+                <a href={item.recording} target="_blank" rel="noopener">Recording</a>
+              ) : (
+                <span>Recording coming soon</span>
+              )}
+            </p>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .cards { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); }
+  .item { display: grid; align-content: start; gap: 0.6rem; padding: 1rem; }
+  img, .pending { width: 100%; height: 11rem; object-fit: contain; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--surface); }
+  .pending { display: grid; place-items: center; color: var(--ink-3); }
+  .issuer { color: var(--accent-ink); font-family: var(--font-mono); font-size: 0.75rem; text-transform: uppercase; }
+  h3 { font-size: 1.05rem; line-height: 1.35; }
+  .links { display: flex; flex-wrap: wrap; gap: 0.4rem 1rem; font-size: 0.92rem; }
+  .links span { color: var(--ink-3); }
+</style>

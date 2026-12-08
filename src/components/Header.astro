@@ -4,10 +4,10 @@ import { site } from '../data/portfolio';
 import { url } from '../utils/url';
 
 const links = [
-  { label: 'About', id: 'about' },
-  { label: 'Skills', id: 'skills' },
+  { label: 'About Me', id: 'about' },
   { label: 'Projects', id: 'projects' },
-  { label: 'Education', id: 'education' },
+  { label: 'Certifications', id: 'certifications' },
+  { label: 'Tasks', id: 'tasks' },
   { label: 'Contact', id: 'contact' },
 ];
 ---
@@ -62,7 +62,7 @@ const links = [
     position: sticky;
     top: 0;
     z-index: 50;
-    background: rgb(246 245 242 / 0.96);
+    background: rgb(255 255 255 / 0.96);
     border-bottom: 1px solid transparent;
     transition:
       border-color 0.25s var(--ease),
@@ -71,7 +71,7 @@ const links = [
   /* Frosted glass only where it is cheap: large screens with a mouse. */
   @media (hover: hover) and (min-width: 56rem) {
     .site-header {
-      background: rgb(246 245 242 / 0.86);
+      background: rgb(255 255 255 / 0.86);
       -webkit-backdrop-filter: saturate(1.4) blur(14px);
       backdrop-filter: saturate(1.4) blur(14px);
     }

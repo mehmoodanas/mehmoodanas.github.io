@@ -6,6 +6,10 @@ import Skills from '../components/Skills.astro';
 import Projects from '../components/Projects.astro';
 import Education from '../components/Education.astro';
 import Contact from '../components/Contact.astro';
+import Intro from '../components/Intro.astro';
+import Certificates from '../components/Certificates.astro';
+import Tasks from '../components/Tasks.astro';
+import ContactForm from '../components/ContactForm.astro';
 import { site } from '../data/portfolio';
 
 const jsonLd = {
@@ -24,8 +28,12 @@ const jsonLd = {
 <BaseLayout title={`${site.name} · ${site.shortTitle}, applied ML & AI systems`} jsonLd={jsonLd}>
   <Hero />
   <About />
+  <Intro />
   <Skills />
-  <Projects />
   <Education />
+  <Projects />
+  <Certificates />
+  <Tasks />
   <Contact />
+  <ContactForm />
 </BaseLayout>

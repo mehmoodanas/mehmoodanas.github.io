@@ -1,0 +1,38 @@
+---
+import SectionHeading from './SectionHeading.astro';
+import { tasks } from '../data/coursework';
+import { url } from '../utils/url';
+
+const link = (href: string) => (href.startsWith('/') ? url(href) : href);
+---
+
+<section id="tasks" class="section section--tint" aria-labelledby="tasks-title">
+  <div class="container">
+    <SectionHeading id="tasks-title" eyebrow="Tasks" title="Weekly task log" lead="Sorted by date, with files and links." />
+    <ol class="log">
+      {
+        tasks.map((task) => (
+          <li class="card entry">
+            <p class="date">{task.date}</p>
+            <div>
+              <h3>{task.title}</h3>
+              <p>{task.text}</p>
+              <p class="links">
+                {task.links.map((l) => <a href={link(l.href)}>{l.label}</a>)}
+              </p>
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>
+
+<style>
+  .log { display: grid; gap: 1rem; }
+  .entry { display: grid; gap: 0.5rem 2rem; padding: 1.25rem 1.5rem; }
+  @media (min-width: 48rem) { .entry { grid-template-columns: 13rem 1fr; } }
+  .date { color: var(--accent-ink); font-family: var(--font-mono); font-size: 0.85rem; }
+  h3 { font-size: 1.15rem; margin-bottom: 0.25rem; }
+  .links { display: flex; flex-wrap: wrap; gap: 0.4rem 1.1rem; margin-top: 0.5rem; font-size: 0.95rem; }
+</style>

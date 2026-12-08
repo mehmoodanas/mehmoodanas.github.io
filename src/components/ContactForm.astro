@@ -1,0 +1,27 @@
+---
+// Netlify collects the messages: see "Forms" in the Netlify dashboard.
+// Only Netlify can receive them, so copies built for other hosts leave the form out.
+const onNetlify = Astro.site?.hostname.endsWith('.netlify.app');
+---
+
+{onNetlify && (
+<div class="container form-wrap">
+  <form class="card" name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+    <input type="hidden" name="form-name" value="contact" />
+    <p class="visually-hidden"><label>Leave empty: <input name="bot-field" /></label></p>
+    <h3>Send me a message</h3>
+    <label>Name <input type="text" name="name" required autocomplete="name" /></label>
+    <label>Email <input type="email" name="email" required autocomplete="email" /></label>
+    <label>Message <textarea name="message" rows="5" required></textarea></label>
+    <button class="btn btn--primary" type="submit">Send</button>
+  </form>
+</div>
+)}
+
+<style>
+  .form-wrap { padding-bottom: var(--section-y); }
+  form { display: grid; gap: 0.9rem; padding: 1.5rem; max-width: 36rem; }
+  label { display: grid; gap: 0.3rem; font-weight: 600; font-size: 0.92rem; }
+  input, textarea { font: inherit; padding: 0.65rem 0.8rem; border: 1px solid var(--line-strong); border-radius: var(--radius-sm); background: var(--surface); }
+  button { justify-self: start; }
+</style>

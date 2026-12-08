@@ -1,5 +1,6 @@
 ---
 import SectionHeading from './SectionHeading.astro';
+import Prototypes from './Prototypes.astro';
 import ProjectCard from './ProjectCard.astro';
 import ProjectMiniCard from './ProjectMiniCard.astro';
 import Icon from './Icon.astro';
@@ -11,9 +12,13 @@ import { featuredProjects, otherProjects, site } from '../data/portfolio';
     <SectionHeading
       id="projects-title"
       eyebrow="Projects"
-      title="Selected work"
-      lead="Featured projects with case studies, followed by coursework and learning projects."
+      title="AI agents and other work"
+      lead="My AI agent prototypes first, then projects from my studies."
     />
+
+    <Prototypes />
+
+    <h3 class="more-title studies reveal">Projects from my studies</h3>
 
     <div class="featured">
       {featuredProjects.map((project, index) => <ProjectCard project={project} index={index} />)}
@@ -50,6 +55,9 @@ import { featuredProjects, otherProjects, site } from '../data/portfolio';
     gap: clamp(1.5rem, 4vw, 2.5rem);
   }
   .more-block {
+    margin-top: clamp(3rem, 7vw, 5rem);
+  }
+  .studies {
     margin-top: clamp(3rem, 7vw, 5rem);
   }
   .more-title {

@@ -1,29 +1,23 @@
-/* ─────────────────────────────────────────────────────────────────────────────
-   Design tokens
-   One neutral palette + one restrained accent (deep teal). Change --accent* to
-   re-colour the whole site.
-   Contrast (WCAG): ink on bg 15:1 · ink-2 on bg 7:1 · ink-3 on bg 5.4:1 ·
-   white on accent 6.2:1 · accent-ink on accent-soft 7.3:1
-   ───────────────────────────────────────────────────────────────────────────── */
+/* Design tokens: white and soft blue-grey, navy text, one classic blue accent. */
 :root {
   color-scheme: light;
 
-  --bg: #f6f5f2;
-  --bg-soft: #efede8;
+  --bg: #ffffff;
+  --bg-soft: #f3f6fb;
   --surface: #ffffff;
-  --ink: #15171c;
-  --ink-2: #444a56;
-  --ink-3: #5d6472;
-  --line: #e3e0d9;
-  --line-strong: #cfcbc0;
+  --ink: #111827;
+  --ink-2: #374151;
+  --ink-3: #5b6472;
+  --line: #e3e8f0;
+  --line-strong: #cbd3e1;
 
-  --accent: #0e6b78;
-  --accent-strong: #0a5560;
-  --accent-soft: #e2f0f1;
-  --accent-ink: #0a5560;
-  --accent-light: #2a8391;
+  --accent: #1d5fd1;
+  --accent-strong: #174cab;
+  --accent-soft: #e8f0fd;
+  --accent-ink: #174cab;
+  --accent-light: #4c86e6;
   /* The accent as "r g b" so translucent tints follow the colour. */
-  --accent-rgb: 14 107 120;
+  --accent-rgb: 29 95 209;
 
   --shadow-sm: 0 1px 2px rgb(21 23 28 / 0.05), 0 2px 8px -2px rgb(21 23 28 / 0.06);
   --shadow-md: 0 1px 2px rgb(21 23 28 / 0.04), 0 12px 28px -12px rgb(21 23 28 / 0.16);
@@ -410,5 +404,16 @@ button {
   .js .reveal:not(.is-visible) {
     opacity: 1;
     transform: none;
+  }
+}
+
+/* Cards that tip towards the pointer (site.ts sets --rx and --ry). */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  [data-tilt3d] {
+    transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+    transition: transform 0.18s var(--ease), box-shadow 0.25s var(--ease);
+  }
+  [data-tilt3d]:hover {
+    box-shadow: var(--shadow-lg);
   }
 }

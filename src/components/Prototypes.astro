@@ -1,0 +1,51 @@
+---
+import { agency, prototypes } from '../data/coursework';
+import { url } from '../utils/url';
+
+const link = (href: string) => (href.startsWith('/') ? url(href) : href);
+---
+
+<article class="card agency" aria-labelledby="agency-title">
+  <div class="about-agency">
+    <p class="tag">Main agency project</p>
+    <h3 id="agency-title">{agency.title}</h3>
+    <p>{agency.text}</p>
+    <ul class="chip-list">
+      {agency.chips.map((chip) => <li class="chip">{chip}</li>)}
+    </ul>
+    <p class="actions">
+      {agency.links.map((l, i) => (
+        <a class:list={['btn', { 'btn--primary': i === 0 }]} href={link(l.href)}>{l.label}</a>
+      ))}
+    </p>
+  </div>
+  <div class="scene" data-scene="agents" role="img" aria-label="3D picture: seven agents connected to one centre">
+    <canvas aria-hidden="true"></canvas>
+  </div>
+</article>
+
+<ul class="cards">
+  {
+    prototypes.map((p) => (
+      <li class="card item" data-tilt3d>
+        <h3>{p.title}</h3>
+        <p>{p.text}</p>
+        <p class="links">{p.links.map((l) => <a href={link(l.href)}>{l.label}</a>)}</p>
+      </li>
+    ))
+  }
+</ul>
+
+<style>
+  .agency { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; margin-bottom: 1.25rem; padding: clamp(1.25rem, 4vw, 2.5rem); background: linear-gradient(135deg, var(--surface) 45%, var(--accent-soft)); box-shadow: var(--shadow-md); }
+  .about-agency { display: grid; align-content: center; justify-items: start; gap: 1rem; }
+  .about-agency h3 { font-size: clamp(1.6rem, 2vw + 1rem, 2.2rem); }
+  .tag { color: var(--accent-ink); font-weight: 650; font-size: 0.92rem; }
+  .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+  .scene { position: relative; min-height: 18rem; }
+  .scene canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .cards { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr)); }
+  .item { display: grid; align-content: start; gap: 0.7rem; padding: 1.4rem; }
+  .links { display: flex; flex-wrap: wrap; gap: 1rem; }
+  @media (min-width: 56rem) { .agency { grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); } }
+</style>

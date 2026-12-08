@@ -190,8 +190,102 @@ function enableSmoothScroll(): void {
   else window.addEventListener('load', ready, { once: true });
 }
 
+/* ─────────────────────────────── Cards that tip in 3D ─────────────────────── */
+function initCardTilt(): void {
+  const canHover = window.matchMedia('(hover: hover) and (pointer: fine)');
+  if (!canHover.matches || prefersReducedMotion.matches) return;
+  document.querySelectorAll<HTMLElement>('[data-tilt3d]').forEach((card) => {
+    card.addEventListener('pointermove', (event) => {
+      const rect = card.getBoundingClientRect();
+      const x = (event.clientX - rect.left) / rect.width - 0.5;
+      const y = (event.clientY - rect.top) / rect.height - 0.5;
+      card.style.setProperty('--rx', `${(-y * 8).toFixed(2)}deg`);
+      card.style.setProperty('--ry', `${(x * 8).toFixed(2)}deg`);
+    });
+    card.addEventListener('pointerleave', () => {
+      card.style.removeProperty('--rx');
+      card.style.removeProperty('--ry');
+    });
+  });
+}
+
+/* The 3D code is fetched only when a scene comes near the screen. It stops drawing off screen,
+   shows one still frame for reduced motion, and without WebGL the photo simply stays. */
+function initScenes(): void {
+  if (!('IntersectionObserver' in window)) return;
+  document.querySelectorAll<HTMLElement>('[data-scene]').forEach((host) => {
+    const canvas = host.querySelector('canvas');
+    if (!canvas) return;
+    const still = prefersReducedMotion.matches;
+    let scene: import('./scenes').Scene | null = null;
+    let loading = false;
+    let visible = false;
+    let frame = 0;
+    let px = 0;
+    let py = 0;
+    let tx = 0;
+    let ty = 0;
+
+    const draw = () => {
+      px += (tx - px) * 0.06;
+      py += (ty - py) * 0.06;
+      scene?.render(still ? 2 : performance.now() / 1000, px, py);
+    };
+    const loop = () => {
+      draw();
+      frame = visible && !still && !document.hidden ? requestAnimationFrame(loop) : 0;
+    };
+    const wake = () => {
+      if (scene && visible && !frame && !still && !document.hidden) frame = requestAnimationFrame(loop);
+    };
+    const load = async () => {
+      if (scene || loading) return;
+      loading = true;
+      try {
+        const { createScene } = await import('./scenes');
+        scene = await createScene(canvas, host.dataset.scene === 'agents' ? 'agents' : 'profile', host.dataset.photo);
+        scene.resize(host.clientWidth, host.clientHeight);
+        draw();
+        host.classList.add('is-ready');
+        wake();
+      } catch {
+        // No WebGL: keep the plain page.
+      }
+    };
+
+    new IntersectionObserver(
+      ([entry]) => {
+        visible = !!entry?.isIntersecting;
+        if (visible) {
+          void load();
+          wake();
+        }
+      },
+      { rootMargin: '160px' },
+    ).observe(host);
+    new ResizeObserver(() => {
+      scene?.resize(host.clientWidth, host.clientHeight);
+      draw();
+    }).observe(host);
+    document.addEventListener('visibilitychange', wake);
+    canvas.addEventListener('webglcontextlost', () => host.classList.remove('is-ready'));
+    if (!still) {
+      window.addEventListener(
+        'pointermove',
+        (event) => {
+          tx = (event.clientX / window.innerWidth) * 2 - 1;
+          ty = (event.clientY / window.innerHeight) * 2 - 1;
+        },
+        { passive: true },
+      );
+    }
+  });
+}
+
 initHeader();
 enableSmoothScroll();
+initCardTilt();
+initScenes();
 initScrollSpy();
 initReveal();
 initCopy();
