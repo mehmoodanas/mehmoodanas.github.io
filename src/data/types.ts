@@ -86,4 +86,8 @@ export interface Education {
   coursework: string[];
   /** Slug of the project to link to, e.g. the thesis. */
   thesisSlug?: string;
+  /** Heading above the chips (default: Relevant coursework). */
+  courseworkTitle?: string;
+  /** Outside link shown at the bottom of the card. */
+  link?: { label: string; href: string };
 }

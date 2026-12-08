@@ -71,10 +71,11 @@ export const hero = {
   // CV profile: end-to-end AI systems, thesis with DistilBERT/Sentence-BERT,
   // looking to build on it with LLM, RAG and agentic AI engineering.
   intro:
-    'I have hands-on experience building end-to-end AI systems, from data preprocessing and transformer fine-tuning to evaluation and deployment. My bachelor’s thesis applied DistilBERT and Sentence-BERT to customer-support automation, and I’m looking to build on that foundation with LLM, RAG and agentic AI engineering.',
+    'I have hands-on experience building end-to-end AI systems, from data preprocessing and transformer fine-tuning to evaluation and deployment. My bachelor’s thesis applied DistilBERT and Sentence-BERT to customer-support automation, and in November 2026 I completed the Accenture Baltics AI Engineering Bootcamp, working with LLMs, RAG and AI agents.',
   facts: [
     'BSc Computer Systems, Riga Technical University',
     'MSc Information Technology (in progress), Riga Nordic University',
+    'AI Engineering Bootcamp, Accenture Baltics (2026)',
     'Python · SQL · Java',
   ],
 };
@@ -85,7 +86,7 @@ export const about = {
   title: 'Applied NLP, test automation and data analysis',
   paragraphs: [
     'I’m a Computer Systems graduate from Riga Technical University with hands-on experience building end-to-end AI systems, including data preprocessing, transformer fine-tuning, evaluation and deployment. My bachelor’s thesis compared rule-based, DistilBERT and Sentence-BERT approaches to customer-support automation, benchmarking accuracy, confidence and latency to understand the trade-off between interpretability and precision.',
-    'Alongside the thesis, my public GitHub projects cover test automation and data analysis: a Python test-automation framework with a smaller Java suite, run by GitHub Actions, and a SQL and Python learning project on about 99,000 historical e-commerce orders, with 41 automated validation checks and written limitations. Next I want to grow into modern LLM, RAG and agentic AI engineering.',
+    'Alongside the thesis, my public GitHub projects cover test automation and data analysis: a Python test-automation framework with a smaller Java suite, run by GitHub Actions, and a SQL and Python learning project on about 99,000 historical e-commerce orders, with 41 automated validation checks and written limitations. In November 2026 I completed the Accenture Baltics AI Engineering Bootcamp, and I want to keep growing in LLM, RAG and agentic AI engineering.',
   ],
   strengths: [
     {
@@ -137,6 +138,24 @@ export const skills: SkillGroup[] = [
       'PyTorch',
       'scikit-learn',
       'Model evaluation',
+    ],
+  },
+  {
+    title: 'LLMs, RAG & agents',
+    evidence: 'Bootcamp repo',
+    items: [
+      'RAG',
+      'Embeddings',
+      'FAISS',
+      'ChromaDB',
+      'Pinecone',
+      'Ollama',
+      'DeepEval',
+      'LangGraph',
+      'LlamaIndex',
+      'CrewAI',
+      'smolagents',
+      'Google ADK',
     ],
   },
   {
@@ -455,6 +474,26 @@ export const projects: Project[] = [
 
 export const education: Education[] = [
   {
+    degree: 'AI Engineering Bootcamp',
+    institution: 'Accenture Baltics',
+    location: 'Riga, Latvia',
+    period: 'Nov 2026 · Completed',
+    courseworkTitle: 'What I worked on',
+    coursework: [
+      'Machine learning',
+      'Neural networks & Transformers',
+      'NLP',
+      'LLM foundations',
+      'Embeddings & vector search',
+      'RAG and its evaluation',
+      'Agentic AI & agent frameworks',
+    ],
+    link: {
+      label: 'Bootcamp work on GitHub',
+      href: 'https://github.com/mehmoodanas/Bootcamp',
+    },
+  },
+  {
     degree: 'MSc in Information Technology',
     institution: 'Riga Nordic University',
     location: 'Riga, Latvia',
@@ -482,6 +521,11 @@ export const education: Education[] = [
 ];
 
 export const certifications: Certification[] = [
+  {
+    title: 'AI Engineering Bootcamp, certificate of completion',
+    issuer: 'Accenture Baltics',
+    date: '2026',
+  },
   {
     title: 'AI Fundamentals: Foundations for Understanding AI',
     issuer: 'IBM SkillsBuild',
