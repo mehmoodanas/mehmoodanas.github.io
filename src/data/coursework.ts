@@ -23,7 +23,7 @@ export const courseCertificates: CourseCertificate[] = [
   course(2, 'AI Fundamentals: Language and Vision in AI'),
   course(3, 'AI Literacy'),
   course(4, 'AI-Enabled Applications for Customer Service'),
-  course(5, 'Artificial Intelligence Fundamentals', false),
+  course(5, 'Artificial Intelligence Fundamentals'),
   course(6, 'Craft Precise Prompts for AI Models'),
   course(7, 'Explore Emerging Tech'),
   course(8, 'Generative AI Essentials: Using LLMs to Work with Data'),
