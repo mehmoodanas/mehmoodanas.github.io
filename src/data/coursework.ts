@@ -60,14 +60,20 @@ export const tasks: TaskEntry[] = [
   {
     date: '07.10.2026 and 14.10.2026',
     title: 'Job preparation and first certifications',
-    text: 'First IBM courses completed, each with certificate and presentation.',
-    links: [{ label: 'See certifications', href: '#certifications' }],
+    text: 'A cover letter for the Accenture bootcamp, and the first IBM courses with certificate and presentation.',
+    links: [
+      { label: 'Cover letter (PDF)', href: '/files/tasks/cover-letter-accenture.pdf' },
+      { label: 'See certifications', href: '#certifications' },
+    ],
   },
   {
     date: '21.10.2026',
     title: 'My own AI agent',
     text: 'Job Email Agent: two agents built with n8n, Gmail, Gemini and Telegram that send important job emails to my phone.',
-    links: [{ label: 'Presentation', href: '/files/tasks/job-email-agent.pptx' }],
+    links: [
+      { label: 'GitHub', href: 'https://github.com/mehmoodanas/job-email-agent' },
+      { label: 'Presentation', href: '/files/tasks/job-email-agent.pptx' },
+    ],
   },
   {
     date: '04.11.2026',
@@ -120,7 +126,10 @@ export const agency = {
   title: 'Quillbeam',
   text: 'An SEO and AEO agency with a public website, a client portal and a team dashboard. Seven software agents follow fixed rules to do research, follow-ups and reports, and a weekly report is emailed to me.',
   chips: ['Next.js', 'Supabase', 'Netlify', '7 agents', '48 languages'],
-  links: [{ label: 'Open the live website', href: 'https://quillbeam.netlify.app' }],
+  links: [
+    { label: 'Open the live website', href: 'https://quillbeam.netlify.app' },
+    { label: 'GitHub overview', href: 'https://github.com/mehmoodanas/quillbeam-overview' },
+  ],
 };
 
 export const prototypes: Prototype[] = [
@@ -143,7 +152,10 @@ export const prototypes: Prototype[] = [
   {
     title: 'Job Email Agent',
     text: 'Two AI agents that read my job emails and send the important ones to Telegram (n8n, Gmail, Google Gemini).',
-    links: [{ label: 'Slides', href: '/files/tasks/job-email-agent.pptx' }],
+    links: [
+      { label: 'GitHub', href: 'https://github.com/mehmoodanas/job-email-agent' },
+      { label: 'Slides', href: '/files/tasks/job-email-agent.pptx' },
+    ],
   },
   {
     title: 'SkillBridge (project idea)',
