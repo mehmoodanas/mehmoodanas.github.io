@@ -123,7 +123,7 @@ export const tasks: TaskEntry[] = [
   {
     date: '02.12.2026',
     title: 'Presentations and prototypes',
-    text: 'All course presentations and all prototypes on this page, with video recordings of 11 of the 12 presentations.',
+    text: 'All course presentations and all prototypes on this page, with video recordings of the 11 IBM course presentations.',
     links: [
       { label: 'Presentations and videos', href: '#certifications' },
       { label: 'Prototypes', href: '#projects' },

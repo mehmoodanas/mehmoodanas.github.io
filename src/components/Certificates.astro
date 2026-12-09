@@ -12,7 +12,7 @@ const two = (n: number) => String(n).padStart(2, '0');
       id="certifications-title"
       eyebrow="Certifications"
       title="Courses and certificates"
-      lead="Certificate, presentation and screen recording for each course. The last recording is coming soon."
+      lead="Certificate and presentation for each course, with screen recordings for the IBM courses."
     />
     <ul class="cards">
       {
@@ -38,10 +38,8 @@ const two = (n: number) => String(n).padStart(2, '0');
                 </a>
               )}
               <a href={url(`/files/slides/presentation-${two(item.number)}.pptx`)} download>Presentation</a>
-              {item.recording ? (
+              {item.recording && (
                 <a href={item.recording} target="_blank" rel="noopener">Recording</a>
-              ) : (
-                <span>Recording coming soon</span>
               )}
             </p>
           </li>
@@ -59,5 +57,4 @@ const two = (n: number) => String(n).padStart(2, '0');
   .issuer { color: var(--accent-ink); font-family: var(--font-mono); font-size: 0.75rem; text-transform: uppercase; }
   h3 { font-size: 1.05rem; line-height: 1.35; }
   .links { display: flex; flex-wrap: wrap; gap: 0.4rem 1rem; font-size: 0.92rem; }
-  .links span { color: var(--ink-3); }
 </style>
