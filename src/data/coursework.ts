@@ -99,6 +99,8 @@ export const tasks: TaskEntry[] = [
       { label: 'Quillbeam plan', href: '/files/tasks/quillbeam-plan.pdf' },
       { label: 'Quillbeam slides', href: '/files/tasks/quillbeam-presentation.pptx' },
       { label: 'Quillbeam agent log (Sheet)', href: 'https://docs.google.com/spreadsheets/d/1FmWIdQkCm0qk7s3nLGv-9OUxMWJFDd7Z9Kcj4JPMqxA/edit' },
+      { label: 'Quillbeam website video', href: 'https://drive.google.com/file/d/1oNM8f0GCGOXPjNPoIKuaiOr-7Vlo_rTm/view' },
+      { label: 'Quillbeam dashboard video', href: 'https://drive.google.com/file/d/1S-douiCSniEbcR-yJr6b_Q6LS67WlfVn/view' },
       { label: 'TalentBridge plan', href: '/files/tasks/talentbridge-plan.pdf' },
       { label: 'TalentBridge slides', href: '/files/tasks/talentbridge-presentation.pptx' },
       { label: 'LocalLift plan', href: '/files/tasks/locallift-plan.pdf' },
@@ -150,6 +152,8 @@ export const agency = {
     { label: 'Agency plan (PDF)', href: '/files/tasks/quillbeam-plan.pdf' },
     { label: 'Slides', href: '/files/tasks/quillbeam-presentation.pptx' },
     { label: 'Agent log (Google Sheet)', href: 'https://docs.google.com/spreadsheets/d/1FmWIdQkCm0qk7s3nLGv-9OUxMWJFDd7Z9Kcj4JPMqxA/edit' },
+    { label: 'Website video', href: 'https://drive.google.com/file/d/1oNM8f0GCGOXPjNPoIKuaiOr-7Vlo_rTm/view' },
+    { label: 'Dashboard video', href: 'https://drive.google.com/file/d/1S-douiCSniEbcR-yJr6b_Q6LS67WlfVn/view' },
   ],
 };
 
