@@ -10,12 +10,27 @@ export interface CourseCertificate {
   recording: string;
 }
 
+/** Google Drive file ids of the screen recordings, by certificate number. */
+const recordings: Record<number, string> = {
+  1: '1vymLN_gH3429T1dN6C0aWDWYVhFEAWJb',
+  2: '1Sfr5STa8lHHWZEaqyVU4JM87s5hS0x77',
+  3: '1XRpTaJuQ6T5R5S9U6weSm36GSZiDEGhX',
+  4: '1KcLzG_LGfuono6DFRyk2cbsMzeTvTLfs',
+  5: '1hlw_J-dQb_DNaHS8Ad8AYhzeuklGID0_',
+  6: '1voYLYQHxiTEOBpEAQ2JfyTdF4TGZ1GjA',
+  7: '1ArrtgUtR1ZfIKYfg4MlR8vF6FkDPpcFj',
+  8: '1SsTwowQaxKWL8k5B70CildwZsvb1yRx2',
+  9: '1sw5HAZhW2lVATfDk1BDsd2di5Kbkt8kU',
+  10: '1O92tQyzBrO9GGdlurSf7ab15Cxd1Rp9o',
+  11: '1eUVcOOGMZtSGtCQSvsn7b9e8fzVTfWFt',
+};
+
 const course = (number: number, title: string, hasCertificate = true, issuer = 'IBM SkillsBuild'): CourseCertificate => ({
   number,
   title,
   issuer,
   hasCertificate,
-  recording: '',
+  recording: recordings[number] ? `https://drive.google.com/file/d/${recordings[number]}/view` : '',
 });
 
 export const courseCertificates: CourseCertificate[] = [
@@ -108,9 +123,9 @@ export const tasks: TaskEntry[] = [
   {
     date: '02.12.2026',
     title: 'Presentations and prototypes',
-    text: 'All course presentations and all prototypes on this page. Videos are being recorded.',
+    text: 'All course presentations and all prototypes on this page, with video recordings of 11 of the 12 presentations.',
     links: [
-      { label: 'Presentations', href: '#certifications' },
+      { label: 'Presentations and videos', href: '#certifications' },
       { label: 'Prototypes', href: '#projects' },
     ],
   },
