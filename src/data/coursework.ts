@@ -96,6 +96,8 @@ export const tasks: TaskEntry[] = [
     text: 'My SEO and AEO agency, now built as Quillbeam, with two earlier prototypes: TalentBridge AI (HR) and LocalLift AI.',
     links: [
       { label: 'Quillbeam website', href: 'https://quillbeam.netlify.app' },
+      { label: 'Quillbeam plan', href: '/files/tasks/quillbeam-plan.pdf' },
+      { label: 'Quillbeam slides', href: '/files/tasks/quillbeam-presentation.pptx' },
       { label: 'TalentBridge plan', href: '/files/tasks/talentbridge-plan.pdf' },
       { label: 'TalentBridge slides', href: '/files/tasks/talentbridge-presentation.pptx' },
       { label: 'LocalLift plan', href: '/files/tasks/locallift-plan.pdf' },
@@ -144,6 +146,8 @@ export const agency = {
   links: [
     { label: 'Open the live website', href: 'https://quillbeam.netlify.app' },
     { label: 'GitHub overview', href: 'https://github.com/mehmoodanas/quillbeam-overview' },
+    { label: 'Agency plan (PDF)', href: '/files/tasks/quillbeam-plan.pdf' },
+    { label: 'Slides', href: '/files/tasks/quillbeam-presentation.pptx' },
   ],
 };
 
