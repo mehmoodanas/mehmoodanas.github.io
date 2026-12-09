@@ -98,6 +98,7 @@ export const tasks: TaskEntry[] = [
       { label: 'Quillbeam website', href: 'https://quillbeam.netlify.app' },
       { label: 'Quillbeam plan', href: '/files/tasks/quillbeam-plan.pdf' },
       { label: 'Quillbeam slides', href: '/files/tasks/quillbeam-presentation.pptx' },
+      { label: 'Quillbeam agent log (Sheet)', href: 'https://docs.google.com/spreadsheets/d/1FmWIdQkCm0qk7s3nLGv-9OUxMWJFDd7Z9Kcj4JPMqxA/edit' },
       { label: 'TalentBridge plan', href: '/files/tasks/talentbridge-plan.pdf' },
       { label: 'TalentBridge slides', href: '/files/tasks/talentbridge-presentation.pptx' },
       { label: 'LocalLift plan', href: '/files/tasks/locallift-plan.pdf' },
@@ -148,6 +149,7 @@ export const agency = {
     { label: 'GitHub overview', href: 'https://github.com/mehmoodanas/quillbeam-overview' },
     { label: 'Agency plan (PDF)', href: '/files/tasks/quillbeam-plan.pdf' },
     { label: 'Slides', href: '/files/tasks/quillbeam-presentation.pptx' },
+    { label: 'Agent log (Google Sheet)', href: 'https://docs.google.com/spreadsheets/d/1FmWIdQkCm0qk7s3nLGv-9OUxMWJFDd7Z9Kcj4JPMqxA/edit' },
   ],
 };
 
