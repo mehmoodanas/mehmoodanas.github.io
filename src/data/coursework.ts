@@ -95,7 +95,7 @@ export const tasks: TaskEntry[] = [
     title: 'AI agency',
     text: 'My SEO and AEO agency, now built as Quillbeam, with two earlier prototypes: TalentBridge AI (HR) and LocalLift AI.',
     links: [
-      { label: 'Quillbeam website', href: 'https://quillbeam.netlify.app' },
+      { label: 'Quillbeam website', href: 'https://quillbeam.aeo-agency-os.workers.dev' },
       { label: 'Quillbeam plan', href: '/files/tasks/quillbeam-plan.pdf' },
       { label: 'Quillbeam slides', href: '/files/tasks/quillbeam-presentation.pptx' },
       { label: 'Quillbeam agent log (Sheet)', href: 'https://docs.google.com/spreadsheets/d/1FmWIdQkCm0qk7s3nLGv-9OUxMWJFDd7Z9Kcj4JPMqxA/edit' },
@@ -118,7 +118,7 @@ export const tasks: TaskEntry[] = [
     title: 'Agency demo, menu app and portfolio',
     text: 'Live agency website, a menu-driven Python app with 23 tasks and PDF export, and this updated portfolio.',
     links: [
-      { label: 'Quillbeam (live)', href: 'https://quillbeam.netlify.app' },
+      { label: 'Quillbeam (live)', href: 'https://quillbeam.aeo-agency-os.workers.dev' },
       { label: 'TalentBridge dashboard', href: 'https://mehmoodanas.github.io/talentbridge-ai-hr-agency/' },
       { label: 'Menu app code', href: '/files/tasks/menu_app.py' },
       { label: 'PDF helper code', href: '/files/tasks/pdf_template.py' },
@@ -147,7 +147,7 @@ export const agency = {
   text: 'An SEO and AEO agency with a public website, a client portal and a team dashboard. Seven software agents follow fixed rules to do research, follow-ups and reports, and a weekly report is emailed to me.',
   chips: ['Next.js', 'Supabase', 'Netlify', '7 agents', '48 languages'],
   links: [
-    { label: 'Open the live website', href: 'https://quillbeam.netlify.app' },
+    { label: 'Open the live website', href: 'https://quillbeam.aeo-agency-os.workers.dev' },
     { label: 'GitHub overview', href: 'https://github.com/mehmoodanas/quillbeam-overview' },
     { label: 'Agency plan (PDF)', href: '/files/tasks/quillbeam-plan.pdf' },
     { label: 'Slides', href: '/files/tasks/quillbeam-presentation.pptx' },
